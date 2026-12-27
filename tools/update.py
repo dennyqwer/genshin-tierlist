@@ -81,6 +81,9 @@ def load_characters():
 
 
 def fetch_art(key, cache):
+    own = ROOT / 'tools/art' / f'{key}.webp'   # 有自備立繪就優先用（例如沒戴面具的瓦雷莎）
+    if own.exists():
+        return own
     f = cache / f'{key}.png'
     if not f.exists():
         err = None

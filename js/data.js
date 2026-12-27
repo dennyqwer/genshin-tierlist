@@ -97,7 +97,7 @@ window.DATA={"updated":"2026-12-27","attrs":[{"key":"element","label":"元素","
 {"id":"10000108","key":"Lanyan","name":"藍硯","element":"風","weapon":"法器","rarity":"四星","body":"少女","gender":"女","region":"璃月","version":"5.x","box":[700,148,1330,935]},
 {"id":"10000109","key":"Mizuki","name":"夢見月瑞希","element":"風","weapon":"法器","rarity":"五星","body":"少女","gender":"女","region":"稻妻","version":"5.x","box":[640,175,1235,840]},
 {"id":"10000110","key":"Iansan","name":"伊安珊","element":"雷","weapon":"長柄武器","rarity":"四星","body":"蘿莉","gender":"女","region":"納塔","version":"5.x","box":[765,130,1390,790]},
-{"id":"10000111","key":"Varesa","name":"瓦雷莎","element":"雷","weapon":"法器","rarity":"五星","body":"少女","gender":"女","region":"納塔","version":"5.x","box":[775,105,1235,978]},
+{"id":"10000111","key":"Varesa","name":"瓦雷莎","element":"雷","weapon":"法器","rarity":"五星","body":"少女","gender":"女","region":"納塔","version":"5.x","box":[743,79,1305,961]},
 {"id":"10000112","key":"Escoffier","name":"愛可菲","element":"冰","weapon":"長柄武器","rarity":"五星","body":"少女","gender":"女","region":"楓丹","version":"5.x","box":[580,115,1360,900]},
 {"id":"10000113","key":"Ifa","name":"伊法","element":"風","weapon":"法器","rarity":"四星","body":"成男","gender":"男","region":"納塔","version":"5.x","box":[770,200,1520,992]},
 {"id":"10000114","key":"SkirkNew","name":"絲柯克","element":"冰","weapon":"單手劍","rarity":"五星","body":"少女","gender":"女","region":"其他","version":"5.x","box":[820,132,1330,992]},
