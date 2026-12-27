@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>立繪構圖檢查</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+body{padding:16px}
+.set{display:grid;grid-template-columns:150px 200px 300px;gap:6px}
+#all{display:grid;grid-template-columns:repeat(auto-fill,662px);gap:14px}
+.set .card{border-radius:6px}.set .cap{padding:20px 8px 5px}.set .cap strong{font-size:15px}.set .cap span{display:none}
+.a{height:225px}.b{height:267px;--cap:36px!important}.c{height:225px;--cap:0px!important}.c .cap{display:none}
+.box{position:absolute;border:1px dashed #fff;pointer-events:none}
+</style>
+<p>每位角色由左到右：半身、全身直式、全身橫式。虛線是身體範圍，應該完整包住人物。用 <code>?from=0&amp;to=30</code> 可以分段看。要調整就改 focus.json，再執行 update.py。</p>
+<div id="all"></div>
+<script src="../js/data.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+document.querySelector('#all').innerHTML = DATA.items.slice(+q.get('from') || 0, +q.get('to') || 999).map((it) => {
+  const v = it.box.map((n, i) => `--${['x0', 'y0', 'x1', 'y1'][i]}:${n / 1024}`).join(';');
+  const card = (cls, full) => `<div class="card ${cls} ${full ? 'fullart' : ''}" style="--el:#6b7bb0;--rare:#dba655"><img class="bust" src="../assets/bust/${it.key}.webp">${full ? `<img class="full" src="../assets/full/${it.key}.webp" style="${v}"><i class="box"></i>` : ''}<div class="cap"><strong>${it.name} ${it.key}</strong></div></div>`;
+  return `<div class="set" data-key="${it.key}">${card('a')}${card('b', 1)}${card('c', 1)}</div>`;
+}).join('');
+DATA.items.forEach((it) => document.querySelectorAll(`[data-key="${it.key}"] .fullart`).forEach((c) => {
+  const f = c.querySelector('.full'), b = c.querySelector('.box'), k = f.offsetHeight / 1024, [x0, y0, x1, y1] = it.box;
+  Object.assign(b.style, { left: f.offsetLeft + x0 * k + 'px', top: f.offsetTop + y0 * k + 'px', width: (x1 - x0) * k + 'px', height: (y1 - y0) * k + 'px' });
+}));
+</script>
+</html>
