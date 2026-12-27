@@ -27,7 +27,7 @@
   const bustURL = (it) => `assets/bust/${it.key}.webp`;
   const fullURL = (it) => `assets/full/${it.key}.webp`;
   const boxVars = (it) => it.box.map((v, i) => `--${['x0', 'y0', 'x1', 'y1'][i]}:${v / 1024}`).join(';');
-  const meta = (it) => `<i>${it.rarity} · </i>${it.element} · ${it.weapon}`;
+  const meta = (it) => `<i>${it.rarity} · </i>${it.element}<em> · ${it.weapon}</em>`;
 
   function cardHTML(it, full, tag, extra) {
     return `<${tag} class="card${full ? ' fullart' : ''}" style="${vars(it)}" ${extra || ''}>
